@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рецепты кофе</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fdfdfd;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background: #ff6b6b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        nav button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        nav button.active {
+            background: #ff3b3b;
+        }
+        .category {
+            display: none;
+        }
+        .category.active {
+            display: block;
+        }
+        .recipe {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .recipe h2 {
+            margin-top: 0;
+            color: #ff6b6b;
+        }
+        .recipe p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Рецепты кофе</h1>
+    </header>
+
+    <main>
+        <nav>
+            <button class="tab-button active" data-tab="turka">В турке</button>
+            <button class="tab-button" data-tab="machine">В кофемашине</button>
+        </nav>
+
+        <div id="turka" class="category active">
+            <div class="recipe">
+                <h2>Классический кофе</h2>
+                <p><strong>Ингредиенты:</strong> 1 стакан воды, 2 ч.л. молотого кофе, сахар по вкусу</p>
+                <p><strong>Приготовление:</strong> Налить воду в турку, добавить кофе, перемешать, довести до кипения на медленном огне, снять с огня перед закипанием.</p>
+            </div>
+            <div class="recipe">
+                <h2>Кофе с корицей</h2>
+                <p><strong>Ингредиенты:</strong> 1 стакан воды, 2 ч.л. кофе, 0.5 ч.л. корицы, сахар по вкусу</p>
+                <p><strong>Приготовление:</strong> Смешать кофе и корицу, залить водой в турке, довести до кипения на медленном огне, снять с огня до закипания.</p>
+            </div>
+            <div class="recipe">
+                <h2>Кофе с шоколадом</h2>
+                <p><strong>Ингредиенты:</strong> 1 стакан воды, 2 ч.л. кофе, 1 ч.л. какао, сахар по вкусу</p>
+                <p><strong>Приготовление:</strong> Смешать кофе и какао, залить водой в турке, довести до кипения на медленном огне, снять с огня до закипания.</p>
+            </div>
+        </div>
+
+        <div id="machine" class="category">
+            <div class="recipe">
+                <h2>Эспрессо</h2>
+                <p><strong>Ингредиенты:</strong> 1 чашка воды, 1 порция молотого кофе</p>
+                <p><strong>Приготовление:</strong> Засыпать кофе в фильтр, налить воду в кофемашину, включить, дождаться готовности.</p>
+            </div>
+            <div class="recipe">
+                <h2>Капучино</h2>
+                <p><strong>Ингредиенты:</strong> 1 чашка молока, 1 порция эспрессо</p>
+                <p><strong>Приготовление:</strong> Приготовить эспрессо, вспенить молоко, соединить в чашке.</p>
+            </div>
+            <div class="recipe">
+                <h2>Латте</h2>
+                <p><strong>Ингредиенты:</strong> 1 чашка молока, 1 порция эспрессо, сахар по вкусу</p>
+                <p><strong>Приготовление:</strong> Приготовить эспрессо, добавить подогретое молоко, размешать, добавить сахар по вкусу.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const buttons = document.querySelectorAll('.tab-button');
+        const categories = document.querySelectorAll('.category');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                button.classList.add('active');
+
+                categories.forEach(c => c.classList.remove('active'));
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
